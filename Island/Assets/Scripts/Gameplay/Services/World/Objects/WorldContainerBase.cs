@@ -1,9 +1,9 @@
 using System;
+using System.Linq;
 using Island.Gameplay.Services.Inventory.Items;
 using TendedTarsier.Core.Utilities.Extensions;
 using Unity.Collections;
 using Unity.Netcode;
-using UnityEngine;
 using Zenject;
 
 namespace Island.Gameplay.Services.World.Objects
@@ -12,61 +12,67 @@ namespace Island.Gameplay.Services.World.Objects
     {
         [Inject] private WorldService _worldService;
         private readonly NetworkList<ItemStack> _container = new();
-        
+
         public NativeArray<ItemStack>.ReadOnly ContainerArray => _container.AsNativeArray();
         public IObservable<NetworkListEvent<ItemStack>> OnContainerChanged => _container.AsObservable();
 
         public void InitContainer(ItemStack[] container)
         {
-            foreach (var item in container)
+            for (var index = 0; index < container.Length; index++)
             {
+                var item = container[index];
                 _container.Add(item);
             }
         }
 
         [ServerRpc(RequireOwnership = false)]
-        public void ApplyContainer_ServerRpc(ItemStack[] stack)
+        public void PopulateContainer_ServerRpc(ItemStack[] stack)
         {
-            foreach (var item in stack)
+            for (int i = 0; i < stack.Length; i++)
             {
-                ItemStack resultItem;
-                var index = _container.IndexOf(t => t.Type == item.Type);
-                if (index == -1)
+                if (_container.Count <= i)
                 {
-                    switch (item.Count)
-                    {
-                        case > 0:
-                            resultItem = item;
-                            _container.Add(item);
-                            break;
-                        case 0:
-                            Debug.LogError($"Trying to add empty item {item.Type} in container {name}");
-                            return;
-                        default:
-                            Debug.LogError($"Trying to remove item {item.Type} not contained in container {name}");
-                            return;
-                    }
+                    _container.Add(stack[i]);
+                }
+                else if (!_container[i].Equals(stack[i]))
+                {
+                    _container[i] = stack[i];
+                }
+            }
+
+            while (stack.Length < _container.Count)
+            {
+                _container.RemoveAt(_container.Count - 1);
+            }
+            
+            _worldService.ContainerPopulate(this, stack);
+        }
+
+        [ServerRpc(RequireOwnership = false)]
+        public void ApplyContainer_ServerRpc(ItemStack stack, int index = -1)
+        {
+            if (index < 0)
+            {
+                index = _container.AsNativeArray().ToList().FindIndex(t => t.Type == stack.Type);
+            }
+
+            if (index >= 0)
+            {
+                if (stack.Count == 0)
+                {
+                    _container.RemoveAt(index);
+                    _worldService.ContainerRemoveStack(this, index);
                 }
                 else
                 {
-                    var result = _container[index].Count + item.Count;
-                    switch (result)
-                    {
-                        case > 0:
-                            resultItem = new ItemStack(item.Type, result);
-                            _container[index] = resultItem;
-                            break;
-                        case 0:
-                            resultItem = new ItemStack(item.Type, 0);
-                            _container.RemoveAt(index);
-                            break;
-                        default:
-                            Debug.LogError($"Trying to remove item {item.Type} more ({item.Count}) than contained ({_container[index].Count}) in container {name}");
-                            return;
-                    }
+                    _container[index] = new ItemStack(stack.Type, stack.Count + _container[index].Count);
+                    _worldService.ContainerSetStack(this, stack, index);
                 }
-
-                _worldService.UpdateContainer(this, resultItem);
+            }
+            else if (stack.Count > 0)
+            {
+                _container.Add(stack);
+                _worldService.ContainerAddStack(this, stack);
             }
         }
     }

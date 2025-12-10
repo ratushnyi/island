@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Island.Gameplay.Configs.Inventory;
 using Island.Gameplay.Services.Inventory.Items;
@@ -16,13 +17,13 @@ namespace Island.Gameplay.Profiles.Inventory
         public ItemStack this[InventoryItemType type] => InventoryItems.FirstOrDefault(t => t.Type == type);
 
         [MemoryPackIgnore]
-        public InventoryItemType SelectedItemType => InventoryItems[SelectedItem.Value].Type;
+        public InventoryItemType SelectedItemType => SelectedItem.Value == -1 ? InventoryItemType.Hand : InventoryItems[SelectedItem.Value].Type;
 
         [MemoryPackOrder(0)] 
         public ReactiveCollection<ItemStack> InventoryItems { get; [UsedImplicitly] set; } = new();
 
         [MemoryPackOrder(1), MemoryPackAllowSerialize]
-        public ReactiveProperty<int> SelectedItem { get; [UsedImplicitly] set; } = new(0);
+        public ReactiveProperty<int> SelectedItem { get; [UsedImplicitly] set; } = new(-1);
 
         private InventoryConfig _config;
 
@@ -34,14 +35,24 @@ namespace Island.Gameplay.Profiles.Inventory
 
         public override void OnSectionCreated()
         {
-            for (int i = 0; i < _config.InventoryCapacity; i++)
+            for (int i = 0; i < _config.DefaultCapacity; i++)
             {
-                var item = new ItemStack();
                 if (_config.DefaultItems.Count > i)
                 {
-                    item = _config.DefaultItems[i];
+                    InventoryItems.Add(_config.DefaultItems[i]);
                 }
-                InventoryItems.Add(item);
+                else
+                {
+                    InventoryItems.Add(default);
+                }
+            }
+        }
+        
+        public void OnCapacityExtended(int expandSize)
+        {
+            for (int i = 0; i < expandSize; i++)
+            {
+                InventoryItems.Add(default);
             }
         }
 

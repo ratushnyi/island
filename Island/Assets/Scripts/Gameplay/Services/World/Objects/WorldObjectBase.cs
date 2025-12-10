@@ -28,6 +28,8 @@ namespace Island.Gameplay.Services.World.Objects
             Hash = hash;
         }
 
+        public virtual void OnObjectSpawned() { }
+
         public override void OnNetworkSpawn()
         {
             base.OnNetworkSpawn();

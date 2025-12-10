@@ -1,10 +1,9 @@
 using System;
-using Island.Gameplay.Profiles.Inventory;
+using Island.Gameplay.Configs.Inventory;
 using Island.Gameplay.Services.Inventory.Items;
 using TMPro;
 using UniRx;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Island.Gameplay.Panels.Player.Inventory
@@ -17,66 +16,61 @@ namespace Island.Gameplay.Panels.Player.Inventory
         [SerializeField] private Button _button;
         [SerializeField] private TextMeshProUGUI _countTMP;
 
-        private ItemModel _model;
+        private InventoryConfig _inventoryConfig;
         private ItemStack _stack;
-        private int _cellIndex;
+        private int _cellIndex = -1;
 
         public Button Button => _button;
         public IObservable<int> OnButtonClicked => _onButtonClicked;
         public ItemStack Stack => _stack;
-        public bool IsEmpty() => _model == null;
+        public bool IsEmpty() => _stack.Type == InventoryItemType.None;
 
         private void Start()
         {
             _button.OnClickAsObservable().Subscribe(_ => _onButtonClicked.OnNext(_cellIndex)).AddTo(this);
         }
 
-        public void SetItem(ReactiveCollection<ItemStack> collection, ItemModel model, int cellIndex)
+        public void InitCell(ReactiveCollection<ItemStack> collection, InventoryConfig inventoryConfig, int cellIndex)
         {
+            _inventoryConfig = inventoryConfig;
             _cellIndex = cellIndex;
-            _stack = collection[_cellIndex];
             
             collection
                 .ObserveReplace()
                 .Where(t => t.Index == _cellIndex)
-                .Subscribe(t => SetCount(t.NewValue.Count))
+                .Subscribe(t => SetStack(t.NewValue))
                 .AddTo(this);
-
-            SetCount(_stack.Count);
-            SetItemModel(model);
         }
 
-        public void SetItem(ItemModel model, int count)
+        public void SetStack(ItemStack itemStack)
         {
-            SetCount(count);
-            SetItemModel(model);
-        }
-        
-        private void SetItemModel(ItemModel model)
-        {
-            _model = model;
-            if (_model == null)
+            _stack = itemStack;
+            if (_stack.Type == InventoryItemType.None)
             {
                 SetEmpty();
+                return;
             }
-            else
-            {
-                SetImage();
-            }
-        }
 
-        private void SetImage()
-        {
-            _image.sprite = _model.Sprite;
-            _image.enabled = true;
+            SetView(_inventoryConfig[_stack.Type].Sprite, _stack.Count);
         }
 
         public void SetEmpty()
         {
-            _model = null;
             _image.sprite = null;
             _image.enabled = false;
             _countTMP.enabled = false;
+        }
+
+        public void SetView(Sprite sprite, int count)
+        {
+            SetImage(sprite);
+            SetCount(count);
+        }
+
+        private void SetImage(Sprite sprite)
+        {
+            _image.sprite = sprite;
+            _image.enabled = true;
         }
 
         private void SetCount(int count)

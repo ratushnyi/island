@@ -65,11 +65,6 @@ namespace Island.Gameplay.Services.Server
         [ServerRpc(RequireOwnership = false)]
         public void Spawn_ServerRpc(ServerSpawnRequest request, bool shouldSaveToProfile)
         {
-            if (shouldSaveToProfile)
-            {
-                _worldProfile.SpawnedObjects.Add(request.Hash, request);
-            }
-
             var worldObject = Instantiate(_worldConfig.WorldObjects[request.Type], request.Position, request.Rotation);
             worldObject.NetworkObject.SpawnWithOwnership(request.Owner);
             worldObject.Init(request.Hash);
@@ -94,6 +89,12 @@ namespace Island.Gameplay.Services.Server
             if (request.NotifyOwner)
             {
                 OnObjectSpawned_ClientRpc(worldObject.NetworkObject.NetworkObjectId, request.Owner.ToClientRpcParams());
+            }
+            
+            if (shouldSaveToProfile)
+            {
+                _worldProfile.SpawnedObjects.Add(request.Hash, request);
+                worldObject.OnObjectSpawned();
             }
         }
 

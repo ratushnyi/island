@@ -35,6 +35,11 @@ namespace Island.Common
             return items.Select(t => new ItemStack(t.Type, -t.Count)).ToArray();
         }
 
+        public static ItemStack Invert(this ItemStack items)
+        {
+            return new ItemStack(items.Type, -items.Count);
+        }
+
         public static int GenerateHash(this WorldObjectBase objectBase)
         {
             return GenerateHash(objectBase.transform.position, objectBase.transform.rotation);

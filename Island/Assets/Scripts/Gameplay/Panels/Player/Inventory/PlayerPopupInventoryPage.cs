@@ -1,4 +1,3 @@
-using System.Linq;
 using Island.Gameplay.Configs.Inventory;
 using Island.Gameplay.Profiles.Inventory;
 using Island.Gameplay.Services.Inventory.Items;
@@ -24,37 +23,43 @@ namespace Island.Gameplay.Panels.Player.Inventory
         {
             _cellsList = new InventoryCellView[_inventoryProfile.InventoryItems.Count];
             _cellsList[0] = _freehandCell;
-            _cellsList[0].SetItem(_inventoryProfile.InventoryItems, _inventoryConfig[InventoryItemType.Hand], 0);
-            _cellsList[0].OnButtonClicked.Subscribe(onCellClicked).AddTo(this);
+            _cellsList[0].SetView(_inventoryConfig[InventoryItemType.Hand].Sprite, 1);
+            _cellsList[0].OnButtonClicked.Subscribe(onHandClicked).AddTo(this);
             _eventSystem.SetSelectedGameObject(_cellsList[0].gameObject);
 
-            for (var i = 1; i < _cellsList.Length; i++)
+            for (var i = 0; i < _inventoryProfile.InventoryItems.Count; i++)
             {
                 _cellsList[i] = Instantiate(_inventoryConfig.InventoryCellView, _gridContainer);
                 initCell(i);
             }
 
-            _inventoryProfile.InventoryItems.ObserveAdd().Subscribe(t => initCell(t.Index)).AddTo(this);
-
             void initCell(int index)
             {
                 _cellsList[index].OnButtonClicked.Subscribe(onCellClicked).AddTo(this);
-
-                var item = _inventoryProfile.InventoryItems[index];
-                _cellsList[index].SetItem(_inventoryProfile.InventoryItems, _inventoryConfig[item.Type], index);
-                if (_inventoryProfile.SelectedItem.Value == index)
+                _cellsList[index].InitCell(_inventoryProfile.InventoryItems, _inventoryConfig, index);
+                if (_inventoryProfile.InventoryItems.Count > index)
                 {
-                    _eventSystem.SetSelectedGameObject(_cellsList[index].gameObject);
+                    _cellsList[index].SetStack(_inventoryProfile.InventoryItems[index]);
+                    if (_inventoryProfile.SelectedItem.Value == index)
+                    {
+                        _eventSystem.SetSelectedGameObject(_cellsList[index].gameObject);
+                    }
                 }
             }
 
             void onCellClicked(int index)
             {
-                if (_inventoryProfile.InventoryItems[index].Type == InventoryItemType.None)
+                if (index >= _inventoryProfile.InventoryItems.Count || _inventoryProfile.InventoryItems[index].Type == InventoryItemType.None)
                 {
                     return;
                 }
 
+                _inventoryProfile.SelectedItem.Value = index;
+                _inventoryProfile.Save();
+            }
+
+            void onHandClicked(int index)
+            {
                 _inventoryProfile.SelectedItem.Value = index;
                 _inventoryProfile.Save();
             }

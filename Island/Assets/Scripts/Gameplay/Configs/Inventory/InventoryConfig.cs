@@ -16,8 +16,8 @@ namespace Island.Gameplay.Configs.Inventory
         [field: SerializeField]
         public InventoryCellView InventoryCellView { get; set; }
 
-        [field: SerializeField]
-        public int InventoryCapacity { get; set; }
+        [field: SerializeField] 
+        public int DefaultCapacity { get; set; } = 41;
 
         [field: SerializeField]
         public List<ItemStack> DefaultItems { get; set; }

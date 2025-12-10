@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Island.Common;
 using Island.Gameplay.Configs.World;
@@ -10,8 +11,6 @@ using JetBrains.Annotations;
 using TendedTarsier.Core.Services;
 using UnityEngine;
 using Zenject;
-using Random = UnityEngine.Random;
-using ServerSpawnRequest = Island.Gameplay.Services.Server.ServerSpawnRequest;
 
 namespace Island.Gameplay.Services.World
 {
@@ -44,7 +43,7 @@ namespace Island.Gameplay.Services.World
 
                 if (_worldProfile.ObjectContainerDictionary.TryGetValue(request.Hash, out var container))
                 {
-                    request.Container = container.AsArray();
+                    request.Container = container.ToArray();
                 }
 
                 _serverService.Spawn(request, false);
@@ -60,7 +59,7 @@ namespace Island.Gameplay.Services.World
 
                 if (_worldProfile.ObjectContainerDictionary.TryGetValue(request.Hash, out var container))
                 {
-                    request.Container = container.AsArray();
+                    request.Container = container.ToArray();
                 }
 
                 _serverService.Spawn(request, false);
@@ -73,7 +72,7 @@ namespace Island.Gameplay.Services.World
             var hash = IslandExtensions.GenerateHash(position);
             while (_worldProfile.SpawnedObjects.ContainsKey(hash) || IslandExtensions.SystemHashes.Contains(hash))
             {
-                position += new Vector3(Random.Range(-0.1f, 0.1f), 0, Random.Range(-0.1f, 0.1f));
+                position += new Vector3(UnityEngine.Random.Range(-0.1f, 0.1f), 0, UnityEngine.Random.Range(-0.1f, 0.1f));
                 hash = IslandExtensions.GenerateHash(position);
             }
 
@@ -102,33 +101,67 @@ namespace Island.Gameplay.Services.World
             }
         }
 
-        public void UpdateContainer(WorldObjectBase worldObject, ItemStack item)
+        public void ContainerPopulate(WorldContainerBase worldObject, ItemStack[] items)
         {
             CheckPermissions();
             if (!_worldProfile.ObjectContainerDictionary.TryGetValue(worldObject.Hash, out var container))
             {
-                if (item.Count == 0)
-                {
-                    return;
-                }
-
-                container = new ObjectContainer();
+                container = new();
                 _worldProfile.ObjectContainerDictionary.Add(worldObject.Hash, container);
             }
 
-            if (item.Count == 0)
+            container.Clear();
+
+            foreach (var item in items)
             {
-                container.Items.Remove(item.Type);
+                container.Add(item);
             }
-            else
+            
+            _worldProfile.Save();
+        }
+
+        public void ContainerSetStack(WorldContainerBase worldObject, ItemStack item, int index = -1)
+        {
+            CheckPermissions();
+            if (!_worldProfile.ObjectContainerDictionary.TryGetValue(worldObject.Hash, out var container))
             {
-                container.Items[item.Type] = item.Count;
+                container = new();
+                _worldProfile.ObjectContainerDictionary.Add(worldObject.Hash, container);
             }
 
-            if (container.Items.Count == 0)
+            container[index] = item;
+            _worldProfile.Save();
+        }
+
+        public void ContainerAddStack(WorldContainerBase worldObject, ItemStack item)
+        {
+            CheckPermissions();
+            if (!_worldProfile.ObjectContainerDictionary.TryGetValue(worldObject.Hash, out var container))
             {
-                _worldProfile.ObjectContainerDictionary.Remove(worldObject.Hash);
+                container = new();
+                _worldProfile.ObjectContainerDictionary.Add(worldObject.Hash, container);
             }
+
+            container.Add(item);
+            _worldProfile.Save();
+        }
+
+        public void ContainerRemoveStack(WorldContainerBase worldObject, int index = -1)
+        {
+            CheckPermissions();
+            if (!_worldProfile.ObjectContainerDictionary.TryGetValue(worldObject.Hash, out var container))
+            {
+                container = new();
+                _worldProfile.ObjectContainerDictionary.Add(worldObject.Hash, container);
+            }
+
+            container.RemoveAt(index);
+            _worldProfile.Save();
+        }
+
+        public void SaveProfile()
+        {
+            _worldProfile.Save();
         }
 
         private void CheckPermissions()

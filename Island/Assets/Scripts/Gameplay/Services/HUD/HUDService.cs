@@ -116,7 +116,7 @@ namespace Island.Gameplay.Services.HUD
 
         private void SetInfoTitle(string title)
         {
-            _hudPanel.Instance.GetInfoTitle().UpdateValue(title);
+            _hudPanel.Instance.SetInfoTitle(title);
         }
 
         public void ShowStatBar(StatType statType, StatModel statModel, StatProfileElement statProfile)

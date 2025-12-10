@@ -19,10 +19,10 @@ namespace Island.Gameplay.Services.World.Objects.UI
 
         public IObservable<CraftReceiptEntity> OnButtonClicked => _onButtonClicked;
 
-        public void Init(CraftReceiptEntity receiptEntity, InventoryConfig inventoryConfig, InventoryProfile inventoryProfile)
+        public void Init(CraftReceiptEntity receiptEntity, InventoryConfig inventoryConfig)
         {
             _name.SetText(receiptEntity.Result.ToString());
-            _result.SetItem(inventoryProfile.InventoryItems, inventoryConfig[receiptEntity.Result], 1);
+            _result.SetView(inventoryConfig[receiptEntity.Result].Sprite, 1);
             _button.OnClickAsObservable().Subscribe(_ => _onButtonClicked.OnNext(receiptEntity)).AddTo(this);
         }
     }

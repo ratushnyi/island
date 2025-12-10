@@ -5,7 +5,6 @@ using Island.Gameplay.Configs.Inventory;
 using Island.Gameplay.Panels.Player.Inventory;
 using Island.Gameplay.Profiles.Inventory;
 using Island.Gameplay.Services.Inventory;
-using TendedTarsier.Core.Utilities.Extensions;
 using TMPro;
 using UniRx;
 using UnityEngine;
@@ -41,7 +40,7 @@ namespace Island.Gameplay.Services.World.Objects.UI
             for (var index = 0; index < receipts.Count; index++)
             {
                 var view = Instantiate(_craftConfig.WorldCraftReceiptView, _receiptsContainer);
-                view.Init(receipts[index].Entity, _inventoryConfig, _inventoryProfile);
+                view.Init(receipts[index].Entity, _inventoryConfig);
                 view.OnButtonClicked.Subscribe(OnReceiptClicked).AddTo(this);
                 if (index != 0)
                 {
@@ -88,7 +87,7 @@ namespace Island.Gameplay.Services.World.Objects.UI
                 if (_currentReceiptEntity.Ingredients.Length > i)
                 {
                     color = _inventoryService.IsEnough(_currentReceiptEntity.Ingredients[i], _count) ? Color.green : Color.red;
-                    _ingredientViews[i].SetItem(_inventoryConfig[_currentReceiptEntity.Ingredients[i].Type], _currentReceiptEntity.Ingredients[i].Count * _count);
+                    _ingredientViews[i].SetView(_inventoryConfig[_currentReceiptEntity.Ingredients[i].Type].Sprite, _currentReceiptEntity.Ingredients[i].Count * _count);
                 }
                 else
                 {

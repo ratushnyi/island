@@ -133,7 +133,11 @@ namespace Island.Gameplay.Services.World.Objects
         [ServerRpc(RequireOwnership = false)]
         private void PerformTransaction_ServerRpc(ItemStack[] items)
         {
-            ApplyContainer_ServerRpc(items);
+            foreach (var item in items)
+            {
+                ApplyContainer_ServerRpc(item);
+            }
+
             if (IsEnoughIngredients())
             {
                 PerformCraft();
@@ -150,7 +154,7 @@ namespace Island.Gameplay.Services.World.Objects
             {
                 return false;
             }
-            
+
             foreach (var item in _receipt.Value.Ingredients)
             {
                 ContainerArray.TryGet(t => t.Type == item.Type, out var entity);
@@ -178,7 +182,11 @@ namespace Island.Gameplay.Services.World.Objects
         {
             if (success)
             {
-                ApplyContainer_ServerRpc(_receipt.Value.Ingredients.Invert());
+                foreach (var ingredient in _receipt.Value.Ingredients)
+                {
+                    ApplyContainer_ServerRpc(ingredient.Invert());
+                }
+
                 var position = transform.position + Vector3.up + Vector3.up;
                 _worldService.Spawn(position, WorldObjectType.Collectable, _receipt.Value.Result);
                 _progressValue.Value = -1;

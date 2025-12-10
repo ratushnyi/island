@@ -61,12 +61,12 @@ MonoBehaviour:
   <PlayAnimation>k__BackingField: 1
   <AnimationDuration>k__BackingField: 0.2
   <AnimationEase>k__BackingField: 4
-  <DateTimeText>k__BackingField: {fileID: 4544204407353159813}
-  <JoinCodeText>k__BackingField: {fileID: 4062343107812435062}
-  <InfoTitle>k__BackingField: {fileID: 3888009784743485135}
-  <SelectedItem>k__BackingField: {fileID: 6427739088105438441}
-  <StatsBarContainer>k__BackingField: {fileID: 2325361783195584031}
-  <ProgressBar>k__BackingField: {fileID: 5215294137082389597}
+  _dateTimeText: {fileID: 4544204407353159813}
+  _joinCodeText: {fileID: 4062343107812435062}
+  _infoTitle: {fileID: 3888009784743485135}
+  _selectedItem: {fileID: 6427739088105438441}
+  _statsBarContainer: {fileID: 2325361783195584031}
+  _progressBar: {fileID: 5215294137082389597}
 --- !u!225 &7648965729982171382
 CanvasGroup:
   m_ObjectHideFlags: 0
