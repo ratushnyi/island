@@ -135,7 +135,7 @@ namespace Island.Gameplay.Services.World.Objects
         {
             foreach (var item in items)
             {
-                ApplyContainer_ServerRpc(item);
+                AddToContainer_ServerRpc(item);
             }
 
             if (IsEnoughIngredients())
@@ -184,7 +184,7 @@ namespace Island.Gameplay.Services.World.Objects
             {
                 foreach (var ingredient in _receipt.Value.Ingredients)
                 {
-                    ApplyContainer_ServerRpc(ingredient.Invert());
+                    AddToContainer_ServerRpc(ingredient.Invert());
                 }
 
                 var position = transform.position + Vector3.up + Vector3.up;

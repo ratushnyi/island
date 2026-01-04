@@ -175,6 +175,18 @@ PrefabInstance:
       propertyPath: <ModuleConfig>k__BackingField
       value: 
       objectReference: {fileID: 11400000, guid: df608c5f3f50c46d2b523b3f13b6d68b, type: 2}
+    - target: {fileID: 3150077532729773396, guid: 74c914d493a69478cb266125ebd3823c, type: 3}
+      propertyPath: m_UiScaleMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3150077532729773396, guid: 74c914d493a69478cb266125ebd3823c, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 2532
+      objectReference: {fileID: 0}
+    - target: {fileID: 3150077532729773396, guid: 74c914d493a69478cb266125ebd3823c, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 1170
+      objectReference: {fileID: 0}
     - target: {fileID: 5455495177938933389, guid: 74c914d493a69478cb266125ebd3823c, type: 3}
       propertyPath: _monoInstallers.Array.size
       value: 2

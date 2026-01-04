@@ -26,7 +26,7 @@ namespace Island.Gameplay.Services.World.Objects
         }
 
         [ServerRpc(RequireOwnership = false)]
-        public void PopulateContainer_ServerRpc(ItemStack[] stack)
+        protected void PopulateContainer_ServerRpc(ItemStack[] stack)
         {
             for (int i = 0; i < stack.Length; i++)
             {
@@ -44,17 +44,14 @@ namespace Island.Gameplay.Services.World.Objects
             {
                 _container.RemoveAt(_container.Count - 1);
             }
-            
+
             _worldService.ContainerPopulate(this, stack);
         }
 
         [ServerRpc(RequireOwnership = false)]
-        public void ApplyContainer_ServerRpc(ItemStack stack, int index = -1)
+        protected void AddToContainer_ServerRpc(ItemStack stack)
         {
-            if (index < 0)
-            {
-                index = _container.AsNativeArray().ToList().FindIndex(t => t.Type == stack.Type);
-            }
+            var index = _container.AsNativeArray().ToList().FindIndex(t => t.Type == stack.Type);
 
             if (index >= 0)
             {
