@@ -211,10 +211,10 @@ MonoBehaviour:
       Value: 5
     - Key: 8
       Value: 25
-  _duration: 5
+  _duration: 2
   _dropItem:
     _type: 3
-    _count: 10
+    _count: 1
 --- !u!65 &5434407878885899458 stripped
 BoxCollider:
   m_CorrespondingSourceObject: {fileID: 3821721149766240113, guid: a95574217014743ec8cbaffe14b89f03, type: 3}

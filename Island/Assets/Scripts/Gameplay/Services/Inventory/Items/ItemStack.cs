@@ -42,5 +42,7 @@ namespace Island.Gameplay.Services.Inventory.Items
             serializer.SerializeValue(ref _type);
             serializer.SerializeValue(ref _count);
         }
+        
+        public static ItemStack Empty => new(InventoryItemType.None, 0);
     }
 }

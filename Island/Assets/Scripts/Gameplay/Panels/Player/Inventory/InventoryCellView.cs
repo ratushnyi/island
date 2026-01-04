@@ -3,6 +3,7 @@ using Island.Gameplay.Configs.Inventory;
 using Island.Gameplay.Services.Inventory.Items;
 using TMPro;
 using UniRx;
+using UniRx.Triggers;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,7 +11,8 @@ namespace Island.Gameplay.Panels.Player.Inventory
 {
     public class InventoryCellView : MonoBehaviour
     {
-        private readonly ISubject<int> _onButtonClicked = new Subject<int>();
+        private readonly ISubject<int> _onPointerDown = new Subject<int>();
+        private readonly ISubject<int> _onPointerUp = new Subject<int>();
 
         [SerializeField] private Image _image;
         [SerializeField] private Button _button;
@@ -20,14 +22,17 @@ namespace Island.Gameplay.Panels.Player.Inventory
         private ItemStack _stack;
         private int _cellIndex = -1;
 
+        public int CellIndex => _cellIndex;
         public Button Button => _button;
-        public IObservable<int> OnButtonClicked => _onButtonClicked;
+        public IObservable<int> OnPointerDown => _onPointerDown;
+        public IObservable<int> OnPointerUp => _onPointerUp;
         public ItemStack Stack => _stack;
         public bool IsEmpty() => _stack.Type == InventoryItemType.None;
 
         private void Start()
         {
-            _button.OnClickAsObservable().Subscribe(_ => _onButtonClicked.OnNext(_cellIndex)).AddTo(this);
+            _button.OnPointerDownAsObservable().Subscribe(_ => _onPointerDown.OnNext(_cellIndex)).AddTo(this);
+            _button.OnPointerUpAsObservable().Subscribe(_ => _onPointerUp.OnNext(_cellIndex)).AddTo(this);
         }
 
         public void InitCell(ReactiveCollection<ItemStack> collection, InventoryConfig inventoryConfig, int cellIndex)
@@ -71,6 +76,16 @@ namespace Island.Gameplay.Panels.Player.Inventory
         {
             _image.sprite = sprite;
             _image.enabled = true;
+        }
+
+        public void SetImagePosition(Vector2 position)
+        {
+            _image.transform.position = position;
+        }
+
+        public void SetImageParent(Transform parent)
+        {
+            _image.transform.SetParent(parent);
         }
 
         private void SetCount(int count)

@@ -13,17 +13,11 @@ namespace Island.Gameplay.Configs.Inventory
     {
         public ItemModel this[InventoryItemType id] => InventoryItems.FirstOrDefault(t => t.Type == id);
 
-        [field: SerializeField]
-        public InventoryCellView InventoryCellView { get; set; }
-
-        [field: SerializeField] 
-        public int DefaultCapacity { get; set; } = 41;
-
-        [field: SerializeField]
-        public List<ItemStack> DefaultItems { get; set; }
-
-        [field: SerializeField]
-        public List<ItemModel> InventoryItems { get; set; }
+        [field: SerializeField] public InventoryCellView InventoryCellView { get; set; }
+        [field: SerializeField] public int DefaultCapacity { get; set; } = 41;
+        [field: SerializeField] public List<ItemStack> DefaultItems { get; set; }
+        [field: SerializeField] public List<ItemModel> InventoryItems { get; set; }
+        [field: SerializeField] public float DragThreshold { get; set; } = 1;
 
         public override IEnumerable InjectItems()
         {

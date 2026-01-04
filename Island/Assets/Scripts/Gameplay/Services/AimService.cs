@@ -50,10 +50,7 @@ namespace Island.Gameplay.Services
             {
                 ShowAimObject(buildItemEntity.ResultType);
             }
-            else if (_aimObject != null)
-            {
-                HideAimObject();
-            }
+            
 
             _targetObject.Value = targetObject;
         }
@@ -71,6 +68,11 @@ namespace Island.Gameplay.Services
                     }
 
                     return;
+                }
+                
+                if (_aimObject != null)
+                {
+                    HideAimObject();
                 }
 
                 _aimType = type;

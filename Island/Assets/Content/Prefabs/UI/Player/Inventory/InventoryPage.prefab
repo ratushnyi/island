@@ -128,6 +128,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _gridContainer: {fileID: 3707521592329941132}
+  _scrollRect: {fileID: 6970818085581290132}
   _freehandCell: {fileID: 8419136383950922116}
 --- !u!1 &3535110463391343521
 GameObject:

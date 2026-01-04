@@ -42,6 +42,40 @@ namespace Island.Gameplay.Services.Inventory
             
             _inventoryProfile.Save();
         }
+        
+        public void Move(int fromIndex, int toIndex)
+        {
+            var from = _inventoryProfile.InventoryItems[fromIndex];
+            var to = _inventoryProfile.InventoryItems[toIndex];
+
+            var moveCount = from.Count;
+            if (to.Type != InventoryItemType.None)
+            {
+                if (from.Type != to.Type)
+                {
+                    return;
+                }
+                var freeCapacity = _inventoryConfig[to.Type].StackSize - to.Count;
+                moveCount = Mathf.Min(from.Count, freeCapacity);
+            }
+            
+            var leftValue = from.Count - moveCount;
+            _inventoryProfile.InventoryItems[toIndex] = new ItemStack(from.Type, to.Count + moveCount);
+            if (leftValue > 0)
+            {
+                _inventoryProfile.InventoryItems[fromIndex] = new ItemStack(from.Type, from.Count - moveCount);
+            }
+            else
+            {
+                _inventoryProfile.InventoryItems[fromIndex] = ItemStack.Empty;
+                if (_inventoryProfile.SelectedItem.Value == fromIndex)
+                {
+                    _inventoryProfile.SelectedItem.Value = toIndex;
+                }
+            }
+            
+            _inventoryProfile.Save();
+        }
 
         public bool IsEnoughSpace(ItemStack itemStack) => IsEnoughSpace(itemStack.Type, itemStack.Count);
 
@@ -134,7 +168,7 @@ namespace Island.Gameplay.Services.Inventory
                     result = true;
                     break;
                 case 0:
-                    _inventoryProfile.InventoryItems.Populate(stack, new ItemStack(InventoryItemType.None, endValue));
+                    _inventoryProfile.InventoryItems.Populate(stack, ItemStack.Empty);
                     result = true;
                     break;
             }
