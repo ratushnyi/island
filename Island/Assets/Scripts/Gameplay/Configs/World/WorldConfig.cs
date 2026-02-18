@@ -3,6 +3,7 @@ using System.Linq;
 using AYellowpaper.SerializedCollections;
 using Island.Common;
 using Island.Common.Services.Network;
+using Island.Gameplay.Services.Server;
 using Island.Gameplay.Services.World;
 using Island.Gameplay.Services.World.Objects;
 using TendedTarsier.Core.Services.Modules;
@@ -17,7 +18,7 @@ namespace Island.Gameplay.Configs.World
     {
         [field: SerializedDictionary("Type", "Prefab")]
         public SerializedDictionary<WorldObjectType, WorldObjectBase> WorldObjects;
-        [field: SerializeField] public List<ServerSpawnRequest> WorldObjectPlacement;
+        [field: SerializeField] public List<WorldZoneEntity> ZoneEntities;
     }
 
 #if UNITY_EDITOR
@@ -74,7 +75,7 @@ namespace Island.Gameplay.Configs.World
 
             foreach (var item in worldItems)
             {
-                _worldConfig.WorldObjectPlacement.Add(new ServerSpawnRequest(item.GenerateHash(), item.Type, item.transform.position, item.transform.rotation));
+                _worldConfig.ZoneEntities.Add(new ServerSpawnRequest(item.GenerateHash(), item.Type, item.transform.position, item.transform.rotation));
             }
 
             EditorUtility.SetDirty(_worldConfig);

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using Island.Common;
 using Island.Gameplay.Configs.World;
@@ -28,9 +27,9 @@ namespace Island.Gameplay.Services.World
                 return;
             }
 
-            for (var index = 0; index < _worldConfig.WorldObjectPlacement.Count; index++)
+            for (var index = 0; index < _worldConfig.ZoneEntities.Count; index++)
             {
-                var request = _worldConfig.WorldObjectPlacement[index];
+                var request = _worldConfig.ZoneEntities[index];
                 if (_worldProfile.DestroyedObject.Contains(request.Hash))
                 {
                     continue;

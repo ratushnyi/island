@@ -15,7 +15,7 @@ MonoBehaviour:
   WorldObjects:
     _serializedList:
     - Key: -1
-      Value: {fileID: 6376655596301536914, guid: a282c0b0c0cf744beb79691a43b331aa, type: 3}
+      Value: {fileID: 5936845815863140974, guid: cb95cee25c91746758dd6e17d4047bfe, type: 3}
     - Key: 0
       Value: {fileID: 8490108568058332848, guid: 5339f930ceb714eab919efc7c791e2e8, type: 3}
     - Key: 1
@@ -35,9 +35,7 @@ MonoBehaviour:
     Rotation: {x: 0, y: 0, z: 0, w: 1}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 2044481614
@@ -46,9 +44,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: 0.8842413, z: -0, w: 0.4670304}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 1304131230
@@ -57,9 +53,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: -0.326724, z: -0, w: 0.9451198}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 345508242
@@ -68,9 +62,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: -0.45388716, z: -0, w: 0.8910592}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1394539813
@@ -79,9 +71,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: -0.8853838, z: -0, w: -0.4648608}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1701606730
@@ -90,9 +80,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: -0.8853838, z: -0, w: -0.4648608}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 588037682
@@ -101,9 +89,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: -0.71012294, z: -0, w: -0.7040777}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1430020647
@@ -112,9 +98,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: -0.979341, z: -0, w: -0.20221604}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 1935798354
@@ -123,9 +107,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: -0.979341, z: -0, w: -0.20221604}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 2138937905
@@ -134,9 +116,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: -0.7885867, z: -0, w: -0.6149237}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -970791418
@@ -145,9 +125,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: -0.97330105, z: -0, w: -0.22953266}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1708817655
@@ -156,9 +134,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: -0.46012098, z: -0, w: -0.88785625}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 1373407817
@@ -167,9 +143,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: -0.6677532, z: -0, w: -0.7443828}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1743553993
@@ -178,9 +152,7 @@ MonoBehaviour:
     Rotation: {x: 0.010540092, y: 0.22992575, z: 0.0013093331, w: -0.97315025}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -800655436
@@ -189,9 +161,7 @@ MonoBehaviour:
     Rotation: {x: 0.010522575, y: -0.027895615, z: -0.001443439, w: -0.99955446}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 1914948532
@@ -200,9 +170,7 @@ MonoBehaviour:
     Rotation: {x: 0.008714339, y: -0.4795182, z: -0.0060719564, w: -0.8774677}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1597585068
@@ -211,9 +179,7 @@ MonoBehaviour:
     Rotation: {x: 0.010477565, y: -0.056149885, z: -0.001740423, w: -0.9983658}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -2135576800
@@ -222,9 +188,7 @@ MonoBehaviour:
     Rotation: {x: 0.010477565, y: -0.056149885, z: -0.001740423, w: -0.9983658}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1459607306
@@ -233,9 +197,7 @@ MonoBehaviour:
     Rotation: {x: 0.008047225, y: -0.56679684, z: -0.0069318716, w: -0.8237892}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1104321136
@@ -244,9 +206,7 @@ MonoBehaviour:
     Rotation: {x: 0.0061576874, y: -0.74722654, z: -0.008653993, w: -0.6644846}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -2043156641
@@ -255,9 +215,7 @@ MonoBehaviour:
     Rotation: {x: -0.00418459, y: -0.95629853, z: -0.009762065, w: 0.2921993}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1075792263
@@ -266,9 +224,7 @@ MonoBehaviour:
     Rotation: {x: -0.007986276, y: -0.7367045, z: -0.0070020077, w: 0.67613137}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 781210348
@@ -277,9 +233,7 @@ MonoBehaviour:
     Rotation: {x: -0.0046619475, y: -0.94068843, z: -0.009543329, w: 0.33910546}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -493150425
@@ -288,9 +242,7 @@ MonoBehaviour:
     Rotation: {x: -0.008293996, y: -0.7054562, z: -0.0066346433, w: 0.7086739}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 556441210
@@ -299,9 +251,7 @@ MonoBehaviour:
     Rotation: {x: -0.01059411, y: -0.17883241, z: -0.0007575665, w: 0.9838223}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 789196246
@@ -310,9 +260,7 @@ MonoBehaviour:
     Rotation: {x: -0.009619719, y: 0.32337713, z: 0.0045022275, w: 0.9462106}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1529999453
@@ -321,9 +269,7 @@ MonoBehaviour:
     Rotation: {x: 0.010467761, y: 0.27496856, z: 0.0017984705, w: -0.9613946}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 277624733
@@ -332,9 +278,7 @@ MonoBehaviour:
     Rotation: {x: 0.0050085136, y: -0.82558054, z: -0.00936608, w: -0.5641844}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 1192850571
@@ -343,9 +287,7 @@ MonoBehaviour:
     Rotation: {x: -0.0021785619, y: -0.9951302, z: -0.010395316, w: 0.09799513}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -979030424
@@ -354,9 +296,7 @@ MonoBehaviour:
     Rotation: {x: -0.009231663, y: -0.58561605, z: -0.0052521457, w: 0.81051904}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 765310676
@@ -365,9 +305,7 @@ MonoBehaviour:
     Rotation: {x: -0.008293996, y: -0.7054562, z: -0.0066346433, w: 0.7086739}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 1102004923
@@ -376,9 +314,7 @@ MonoBehaviour:
     Rotation: {x: -0.01059411, y: -0.17883241, z: -0.0007575665, w: 0.9838223}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 1393633940
@@ -387,9 +323,7 @@ MonoBehaviour:
     Rotation: {x: -0.009619719, y: 0.32337713, z: 0.0045022275, w: 0.9462106}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1553671730
@@ -398,9 +332,7 @@ MonoBehaviour:
     Rotation: {x: -0, y: -0, z: -0, w: 1}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 1527210481
@@ -409,9 +341,7 @@ MonoBehaviour:
     Rotation: {x: -0.09919821, y: -0.25129437, z: -0.025900098, w: 0.96246564}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 312266043
@@ -420,9 +350,7 @@ MonoBehaviour:
     Rotation: {x: -0.09919821, y: -0.25129437, z: -0.025900098, w: 0.96246564}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -86131186
@@ -431,9 +359,7 @@ MonoBehaviour:
     Rotation: {x: -0.1294111, y: 0.039706383, z: -0.04095509, w: 0.9899489}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1889406507
@@ -442,9 +368,7 @@ MonoBehaviour:
     Rotation: {x: -0.12225594, y: 0.05811478, z: -0.18456978, w: 0.9734527}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 433150384
@@ -453,9 +377,7 @@ MonoBehaviour:
     Rotation: {x: -0.12225594, y: 0.05811478, z: -0.18456978, w: 0.9734527}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 481712896
@@ -464,9 +386,7 @@ MonoBehaviour:
     Rotation: {x: -0.12225594, y: 0.05811478, z: -0.18456978, w: 0.9734527}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -440079857
@@ -475,9 +395,7 @@ MonoBehaviour:
     Rotation: {x: -0.19817796, y: 0.53718984, z: -0.09868138, w: 0.8138886}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -439748319
@@ -486,9 +404,7 @@ MonoBehaviour:
     Rotation: {x: -0.19817796, y: 0.53718984, z: -0.09868138, w: 0.8138886}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -1439301982
@@ -497,9 +413,7 @@ MonoBehaviour:
     Rotation: {x: -0.16943663, y: 0.5469353, z: -0.14166652, w: 0.80751693}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 1536629
@@ -508,9 +422,7 @@ MonoBehaviour:
     Rotation: {x: -0.089114875, y: 0.55822504, z: -0.0871335, w: 0.820275}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -510965001
@@ -519,9 +431,7 @@ MonoBehaviour:
     Rotation: {x: -0.089114875, y: 0.55822504, z: -0.0871335, w: 0.820275}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 1882773634
@@ -530,9 +440,7 @@ MonoBehaviour:
     Rotation: {x: -0.20681557, y: 0.41276917, z: -0.20689474, w: 0.8625796}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -2145933390
@@ -541,9 +449,7 @@ MonoBehaviour:
     Rotation: {x: -0.20681557, y: 0.41276917, z: -0.20689474, w: 0.8625796}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 1355155140
@@ -552,9 +458,7 @@ MonoBehaviour:
     Rotation: {x: -0.020927938, y: 0.46627846, z: -0.17984827, w: 0.86591053}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -564075198
@@ -563,9 +467,7 @@ MonoBehaviour:
     Rotation: {x: -0.005145908, y: 0.38889745, z: -0.18098879, w: 0.9033136}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 38636777
@@ -574,9 +476,7 @@ MonoBehaviour:
     Rotation: {x: 0.0907383, y: 0.8428145, z: -0.18120553, w: 0.49859282}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 2129963308
@@ -585,9 +485,7 @@ MonoBehaviour:
     Rotation: {x: 0.0907383, y: 0.8428145, z: -0.18120553, w: 0.49859282}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 1783186169
@@ -596,9 +494,7 @@ MonoBehaviour:
     Rotation: {x: 0.0907383, y: 0.8428145, z: -0.18120553, w: 0.49859282}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -504170201
@@ -607,9 +503,7 @@ MonoBehaviour:
     Rotation: {x: -0.0052252496, y: 0.978295, z: -0.20258722, w: 0.04324267}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 276056592
@@ -618,9 +512,7 @@ MonoBehaviour:
     Rotation: {x: -0.09243634, y: 0.9005405, z: -0.18034525, w: -0.38465312}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -72151430
@@ -629,9 +521,7 @@ MonoBehaviour:
     Rotation: {x: -0.09243634, y: 0.9005405, z: -0.18034525, w: -0.38465312}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 470562191
@@ -640,9 +530,7 @@ MonoBehaviour:
     Rotation: {x: -0.13698527, y: 0.76615804, z: -0.14934504, w: -0.609863}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: -2022307867
@@ -651,9 +539,7 @@ MonoBehaviour:
     Rotation: {x: 0.040759705, y: 0.3865365, z: -0.09662174, w: 0.9162928}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
   - Hash: 0
@@ -662,8 +548,6 @@ MonoBehaviour:
     Rotation: {x: 0, y: 0, z: 0, w: 1}
     Owner: 0
     Health: 100
-    CollectableItem:
-      _type: 0
-      _count: 0
+    CollectableItem: 0
     Container: []
     NotifyOwner: 0
