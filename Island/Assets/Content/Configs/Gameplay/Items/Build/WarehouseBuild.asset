@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: WarehouseBuild
   m_EditorClassIdentifier: 
   <StatFeeModel>k__BackingField: []
-  _resultType: 5
+  _resultType: 300

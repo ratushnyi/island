@@ -2,13 +2,23 @@ namespace Island.Gameplay.Services.World.Objects
 {
     public enum WorldObjectType
     {
-        Player = -2,
-        Ground = -1,
-        Collectable = 0,
-        Tree = 1,
-        Rock = 2,
-        Fisher = 3,
-        Fireplace = 4,
-        Warehouse = 5
+        //Special objects
+        Collectable = -100,
+        
+        //Characters
+        Player = 0,
+        
+        // Environment Objects
+        Hall = 100,
+        Hallway = 101,
+        
+        // Resources Objects
+        Tree = 200,
+        Rock = 201,
+        
+        //Interactable Objects
+        Warehouse = 300,
+        Fireplace = 301,
+        Fisher = 302,
     }
 }

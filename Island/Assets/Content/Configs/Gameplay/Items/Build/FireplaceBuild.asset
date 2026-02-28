@@ -13,5 +13,4 @@ MonoBehaviour:
   m_Name: FireplaceBuild
   m_EditorClassIdentifier: 
   <StatFeeModel>k__BackingField: []
-  <IsUsable>k__BackingField: 0
-  _resultType: 4
+  _resultType: 301

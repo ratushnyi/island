@@ -102,3 +102,4 @@ MonoBehaviour:
     <StackSize>k__BackingField: 1
     <IsDisposable>k__BackingField: 1
     <IsBuildable>k__BackingField: 1
+  <DragThreshold>k__BackingField: 0.5

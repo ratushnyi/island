@@ -4,7 +4,7 @@ namespace Island.Gameplay.Services.World.Objects
 {
     public class WorldGroundObject : WorldObjectBase
     {
-        public override string Name => Type.ToString();
+        public override string Name => string.Empty;
 
         public override UniTask<bool> Perform(bool isJustUsed, float deltaTime)
         {

@@ -29,23 +29,12 @@ namespace Island.Gameplay.Services.World
 
             for (var index = 0; index < _worldConfig.ZoneEntities.Count; index++)
             {
-                var request = _worldConfig.ZoneEntities[index];
-                if (_worldProfile.DestroyedObject.Contains(request.Hash))
+                SpawnRequest(_worldConfig.ZoneEntities[index].Zone);
+                
+                for (var i = 0; i < _worldConfig.ZoneEntities[index].WorldObjectPlacement.Count; i++)
                 {
-                    continue;
+                    SpawnRequest(_worldConfig.ZoneEntities[index].WorldObjectPlacement[i]);
                 }
-
-                if (_worldProfile.ObjectHealthDictionary.TryGetValue(request.Hash, out var health))
-                {
-                    request.Health = health;
-                }
-
-                if (_worldProfile.ObjectContainerDictionary.TryGetValue(request.Hash, out var container))
-                {
-                    request.Container = container.ToArray();
-                }
-
-                _serverService.Spawn(request, false);
             }
 
             for (var index = 0; index < _worldProfile.SpawnedObjects.Values.Count; index++)
@@ -63,6 +52,26 @@ namespace Island.Gameplay.Services.World
 
                 _serverService.Spawn(request, false);
             }
+        }
+
+        private void SpawnRequest(ServerSpawnRequest request)
+        {
+            if (_worldProfile.DestroyedObject.Contains(request.Hash))
+            {
+                return;
+            }
+
+            if (_worldProfile.ObjectHealthDictionary.TryGetValue(request.Hash, out var health))
+            {
+                request.Health = health;
+            }
+
+            if (_worldProfile.ObjectContainerDictionary.TryGetValue(request.Hash, out var container))
+            {
+                request.Container = container.ToArray();
+            }
+
+            _serverService.Spawn(request, false);
         }
 
         public void Spawn(Vector3 position, WorldObjectType type, InventoryItemType collectableItem = default)
@@ -115,7 +124,7 @@ namespace Island.Gameplay.Services.World
             {
                 container.Add(item);
             }
-            
+
             _worldProfile.Save();
         }
 

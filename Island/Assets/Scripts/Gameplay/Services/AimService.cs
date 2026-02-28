@@ -31,7 +31,7 @@ namespace Island.Gameplay.Services
         [Inject] private BuildService _buildService;
         [Inject] private PanelService _panelService;
 
-        private WorldObjectType _aimType;
+        private WorldObjectType? _aimType;
         private Ray _aimRay;
         private RaycastHit _hit;
         private WorldObjectBase _aimObject;
@@ -64,7 +64,7 @@ namespace Island.Gameplay.Services
                     if (_aimObject != null)
                     {
                         _aimObject.NetworkObject.NetworkTransforms[0].Teleport(_hit.point, _aimObject.transform.rotation, _aimObject.transform.localScale);
-                        _aimObject.SetColor_ServerRpc(_buildService.IsSuitablePlace(_aimType) ? _aimConfig.AimObjectSuitableColor : _aimConfig.AimObjectUnsuitableColor);
+                        _aimObject.SetColor_ServerRpc(_buildService.IsSuitablePlace(_aimType.Value) ? _aimConfig.AimObjectSuitableColor : _aimConfig.AimObjectUnsuitableColor);
                     }
 
                     return;
@@ -95,7 +95,7 @@ namespace Island.Gameplay.Services
             if (_aimObject != null)
             {
                 _aimObject.Despawn_ServerRpc();
-                _aimType = WorldObjectType.Ground;
+                _aimType = null;
             }
         }
 

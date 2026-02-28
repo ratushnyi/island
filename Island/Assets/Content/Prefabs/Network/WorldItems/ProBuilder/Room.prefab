@@ -367,7 +367,7 @@ GameObject:
   - component: {fileID: 3099364776484775709}
   - component: {fileID: 4513364548524136488}
   m_Layer: 0
-  m_Name: Door
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1091,7 +1091,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
-  <Type>k__BackingField: -1
+  <Type>k__BackingField: 100
   <Colliders>k__BackingField: []
   <Renderers>k__BackingField: []
 --- !u!1 &5421101446202833916
@@ -1109,7 +1109,7 @@ GameObject:
   - component: {fileID: 6765586315816373608}
   - component: {fileID: 2726204550721319153}
   m_Layer: 0
-  m_Name: Door
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1681,7 +1681,7 @@ GameObject:
   - component: {fileID: 7424277866456834182}
   - component: {fileID: 8338828044116089423}
   - component: {fileID: 8150432285598980110}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2034,7 +2034,7 @@ GameObject:
   - component: {fileID: 833355099897123435}
   - component: {fileID: 8973777730926751462}
   m_Layer: 0
-  m_Name: Door
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2607,7 +2607,7 @@ GameObject:
   - component: {fileID: 81357750115896195}
   - component: {fileID: 3699715753650448304}
   m_Layer: 0
-  m_Name: Door
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

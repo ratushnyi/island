@@ -75,7 +75,18 @@ namespace Island.Gameplay.Configs.World
 
             foreach (var item in worldItems)
             {
-                _worldConfig.ZoneEntities.Add(new ServerSpawnRequest(item.GenerateHash(), item.Type, item.transform.position, item.transform.rotation));
+                var zone = new WorldZoneEntity();
+                zone.Zone = new ServerSpawnRequest(item.GenerateHash(), item.Type, item.transform.position, item.transform.rotation);
+                var childrens = item.GetComponentsInChildren<WorldObjectBase>()
+                    .Where(t => t != null && t != item)
+                    .ToArray();
+                zone.WorldObjectPlacement = new List<ServerSpawnRequest>();
+                foreach (var child in childrens)
+                {
+                    zone.WorldObjectPlacement.Add(new ServerSpawnRequest(child.GenerateHash(), child.Type, child.transform.position, child.transform.rotation));
+                }
+                
+                _worldConfig.ZoneEntities.Add(zone);
             }
 
             EditorUtility.SetDirty(_worldConfig);

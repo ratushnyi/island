@@ -187,7 +187,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
-  <Type>k__BackingField: 2
+  <Type>k__BackingField: 201
   <Colliders>k__BackingField:
   - {fileID: 5434407878885899458}
   <Renderers>k__BackingField:
